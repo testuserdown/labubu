@@ -8,6 +8,10 @@ import gift from "./assets/ms.png";
 import { RiTwitterXFill } from "react-icons/ri";
 import { Button } from "./components/button.components";
 
+const ENV = window.__ENV || {};
+const TITLE = ENV.TITLE || "SolBubuMart";
+const X = ENV.X || "https://x.com/SolBubuMart";
+
 export function App() {
   const [exchangeRate, setExchangeRate] = useState(18.5); // 1 SOL = 18.5 USD
   const [showUSD, setShowUSD] = useState(false);
@@ -78,10 +82,10 @@ export function App() {
   return (
     <div className="store-wrapper">
       <header className="store-header">
-        <h1>SolBubuMart</h1>
+        <h1>{TITLE}</h1>
         <div className="df aic gap-15">
           <Button
-            onClick={() => window.open("https://x.com/SolBubuMart", "_blank")}
+            onClick={() => window.open(X, "_blank")}
             className="df aic gap-10"
           >
             Contact US <RiTwitterXFill />
